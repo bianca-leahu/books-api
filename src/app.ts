@@ -7,7 +7,6 @@ import { booksTable } from './db/schema.js';
 const app = new Hono()
 
 app.get('/', (c) => {
-  // Send back a plain-text response. Status 200 (= OK) by default.
   return c.text('Hello Bya!')
 })
 

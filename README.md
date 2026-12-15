@@ -9,6 +9,7 @@ It's my practice project for learning backend fundamentals: routing, request val
 - **Framework:** [Hono](https://hono.dev)
 - **Validation:** [Zod](https://zod.dev)
 - **Tests:** [Vitest](https://vitest.dev)
+- **Database:** PostgreSQL ([Neon](https://neon.com)) + [Drizzle ORM](https://orm.drizzle.team)
 
 ## Endpoints
 
@@ -26,11 +27,19 @@ curl -X POST http://localhost:3000/books \
   -d '{"title": "Dune", "author": "Frank Herbert"}'
 ```
 
-> Books are stored in memory for now, so they reset when the server restarts. A real database is the next step.
+> Books are stored in a PostgreSQL database, so they persist between restarts.
 
 ## Run it locally
 
 Requires Node.js 20 or newer.
+
+Create a `.env` file in the project root with your Postgres connection string:
+
+DATABASE_URL=postgresql://...
+
+Then create the table:
+
+npx drizzle-kit push
 
 ```bash
 npm install
