@@ -22,3 +22,15 @@ describe('GET /books/:id', () => {
     expect(data.error).toBe("Ooopsie! No booksie!!");
   });
 });
+
+describe('POST /books', () => {
+  it('returns 401 without a token', async () => {
+    const res = await app.request('/books', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Test', author: 'Test' }),
+    });
+
+    expect(res.status).toBe(401);
+  });
+});

@@ -17,7 +17,11 @@ It's my practice project for learning backend fundamentals: routing, request val
 |--------|--------------|-----------------------------------------------------------------------|
 | GET    | `/books`     | Returns all books                                                     |
 | GET    | `/books/:id` | Returns one book by id, or `404` if it doesn't exist                  |
-| POST   | `/books`     | Adds a new book. The body is validated with Zod: returns `201` with the new book, or `400` if `title` or `author` is missing |
+| POST   | `/books`     | Adds a new book. The body is validated with Zod: returns `201` with the new book, or `400` if `title` or `author` is missing. Requires a token. |
+| POST   | `/register`  | Creates a user. Password is hashed with bcrypt. `201`, `400` if invalid, `409` if the email exists |
+| POST   | `/login`     | Returns a JWT (valid 1 hour), or `401` if the email or password is wrong |
+
+Protected routes need the token from `/login` in a header: `Authorization: Bearer <token>`.
 
 Example request:
 
@@ -36,6 +40,7 @@ Requires Node.js 20 or newer.
 Create a `.env` file in the project root with your Postgres connection string:
 
 DATABASE_URL=postgresql://...
+JWT_SECRET=any-long-random-string
 
 Then create the table:
 
