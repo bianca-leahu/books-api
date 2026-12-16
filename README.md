@@ -3,6 +3,8 @@
 A small REST API for managing a list of books, built with Node.js and TypeScript.
 It's my practice project for learning backend fundamentals: routing, request validation and automated testing.
 
+**Live:** https://books-api-bxrk.onrender.com/books (free tier, the first request may take ~1 min to wake up)
+
 ## Tech stack
 
 - **Runtime:** Node.js + TypeScript
